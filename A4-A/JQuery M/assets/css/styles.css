@@ -1,0 +1,131 @@
+:root {
+    --bg-soft: #f5efe6;
+    --bg-ink: #1f2937;
+    --accent: #c2410c;
+    --accent-2: #0f766e;
+    --card: #fffdf8;
+    --text: #1f2937;
+}
+
+body,
+.ui-page {
+    font-family: "Outfit", sans-serif;
+    background: radial-gradient(circle at top right, #fff5d6 0%, #f5efe6 45%, #ebf4f2 100%);
+    color: var(--text);
+}
+
+h1,
+h2,
+h3,
+.site-footer h4 {
+    font-family: "Merriweather", serif;
+}
+
+.site-header {
+    border: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.site-header .ui-title {
+    margin: 0.8em 15% 0.8em;
+}
+
+.site-navbar .ui-btn {
+    font-size: 0.9rem;
+}
+
+.ui-content {
+    padding: 1rem;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #fffdf8, #fff3e4);
+    border: 1px solid #f4dfc8;
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    animation: riseIn 500ms ease-out;
+}
+
+.hero-card.compact {
+    margin-bottom: 0.75rem;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-2);
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.section-title {
+    margin: 0.2rem 0 0.75rem;
+    color: #111827;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    border: 1px solid #f3e8d5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.feature-panel {
+    margin-top: 1rem;
+}
+
+.form-card {
+    background: var(--card);
+    border: 1px solid #f2e3d1;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    animation: riseIn 500ms ease-out;
+}
+
+.success-popup {
+    max-width: 320px;
+}
+
+.site-footer {
+    border: 0;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.site-footer h4 {
+    font-size: 0.85rem;
+    margin: 0.8em;
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 760px) {
+    .ui-content {
+        max-width: 940px;
+        margin: 0 auto;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+    }
+}

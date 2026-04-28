@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PixelNest Gallery | jQuery Mobile Demo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</head>
+<body>
+    <div data-role="page" id="home-page" class="site-page" data-theme="a">
+        <div data-role="header" data-position="fixed" class="site-header">
+            <h1>PixelNest Gallery</h1>
+            <a href="register.html" class="ui-btn ui-btn-right ui-mini ui-corner-all ui-btn-inline">Join</a>
+            <div data-role="navbar" class="site-navbar">
+                <ul>
+                    <li><a href="index.html" class="ui-btn-active ui-state-persist" data-transition="fade">Home</a></li>
+                    <li><a href="about.html" data-transition="slide">About</a></li>
+                    <li><a href="register.html" data-transition="slideup">Register</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div role="main" class="ui-content">
+            <section class="hero-card">
+                <p class="eyebrow">Assignment 4A</p>
+                <h2>Implementation of jQuery Mobile</h2>
+                <p>
+                    A responsive mobile-first website built using jQuery Mobile widgets,
+                    multi-page navigation, and form components.
+                </p>
+                <a href="register.html" class="ui-btn ui-btn-b ui-corner-all ui-shadow" data-transition="slideup">Register for Newsletter</a>
+            </section>
+
+            <section>
+                <h3 class="section-title">Featured Gallery</h3>
+                <div class="gallery-grid">
+                    <img src="https://picsum.photos/seed/jqm-1/480/360" alt="Gallery item 1">
+                    <img src="https://picsum.photos/seed/jqm-2/480/360" alt="Gallery item 2">
+                    <img src="https://picsum.photos/seed/jqm-3/480/360" alt="Gallery item 3">
+                    <img src="https://picsum.photos/seed/jqm-4/480/360" alt="Gallery item 4">
+                    <img src="https://picsum.photos/seed/jqm-5/480/360" alt="Gallery item 5">
+                    <img src="https://picsum.photos/seed/jqm-6/480/360" alt="Gallery item 6">
+                </div>
+            </section>
+
+            <section class="feature-panel">
+                <h3 class="section-title">jQuery Mobile Concepts Used</h3>
+                <ul data-role="listview" data-inset="true" data-theme="a">
+                    <li>Page container with header, content, and footer</li>
+                    <li>Navbar widget for multi-page navigation</li>
+                    <li>Ajax-enabled transitions between pages</li>
+                    <li>Responsive mobile layout with viewport meta tag</li>
+                </ul>
+            </section>
+        </div>
+
+        <div data-role="footer" data-position="fixed" class="site-footer">
+            <h4>WAD - Query Mobile Assignment | <span id="year-home"></span></h4>
+        </div>
+    </div>
+</body>
+</html>

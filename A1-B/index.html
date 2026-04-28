@@ -1,0 +1,213 @@
+<html>
+<head>
+<title>User Registration</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+<style>
+body {
+    background: linear-gradient(to right, #e3f2fd, #bbdefb);
+    font-family: "Segoe UI", sans-serif;
+}
+
+.container-box {
+    width: 45%;
+    background: white;
+    padding: 30px;
+    margin-top: 50px;
+    margin-left: 350px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 18px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #0d47a1;
+}
+
+.hobby-section {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.hobby-option {
+    margin-right: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container-box">
+
+<h1>USER REGISTRATION</h1>
+
+<form id="regForm">
+
+    <label>Full Name</label>
+    <input type="text" id="fullName" class="form-control" 
+           pattern="^[A-Za-z]+( [A-Za-z]+)*$" required>
+
+    <label>Mobile Number</label>
+    <input type="text" id="mobile" class="form-control"
+           pattern="^[6-9][0-9]{9}$" maxlength="10" required>
+
+    <label>Email</label>
+    <input type="email" id="email" class="form-control" required>
+
+    <label>Password</label>
+    <input type="password" id="password" class="form-control" required>
+
+    <label>Address</label>
+    <textarea id="address" class="form-control" required></textarea>
+
+    <label>City</label>
+    <select id="city" class="form-control" required>
+        <option value="">-- Select City --</option>
+        <option value="Pune">Pune</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Amravati">Amravati</option>
+    </select>
+
+    <div class="hobby-section">
+        <label>Hobbies (Select at least one)</label><br>
+        <input type="checkbox" id="sports" name="hobby" value="Sports" class="hobby-option"> Sports  
+        <input type="checkbox" id="music" name="hobby" value="Music" class="hobby-option"> Music  
+        <input type="checkbox" id="reading" name="hobby" value="Reading" class="hobby-option"> Reading  
+        <br><br>
+        <label>Other Hobby (Optional)</label>
+        <input type="text" id="otherHobby" class="form-control" placeholder="Enter other hobby">
+    </div>
+
+    <label>Gender</label><br>
+    <input type="radio" name="gender" value="Male" required> Male  
+    <input type="radio" name="gender" value="Female" required> Female  
+    <br><br>
+
+    <label>Date of Birth</label>
+    <input type="date" id="dob" class="form-control" required>
+
+    <input type="button" value="SUBMIT DETAILS" class="btn btn-primary w-100"
+           onclick="submitForm()">
+
+</form>
+
+</div>
+
+<script>
+
+// Address max 6 lines
+document.getElementById("address").addEventListener("input", function(){
+    let val = this.value.split("\n");
+    if(val.length > 6){
+        this.value = val.slice(0, 6).join("\n");
+    }
+});
+
+// Password rule
+function validatePassword(pass) {
+
+    // Must be at least 8 characters
+    if (pass.length < 8) return false;
+
+    // At least one alphabet
+    let hasLetter = /[A-Za-z]/.test(pass);
+
+    // At least one digit
+    let hasDigit = /[0-9]/.test(pass);
+
+    // At least one special character
+    let hasSpecial = /[^A-Za-z0-9]/.test(pass);
+
+    return hasLetter && hasDigit && hasSpecial;
+}
+
+
+// DOB rule 18-60
+function validateDOB(){
+    let dob = new Date(document.getElementById("dob").value);
+    let today = new Date();
+    if(dob > today) return false;
+
+    let age = today.getFullYear() - dob.getFullYear();
+    let m = today.getMonth() - dob.getMonth();
+    if(m < 0 || (m===0 && today.getDate() < dob.getDate())) age--;
+
+    return age >= 18 && age <= 60;
+}
+
+// Validate hobbies
+function validateHobbies(){
+    let checkboxes = document.querySelectorAll('input[name="hobby"]:checked');
+    let otherHobby = document.getElementById("otherHobby").value.trim();
+    
+    // At least one checkbox must be checked OR other hobby must be filled
+    if(checkboxes.length === 0 && otherHobby === ""){
+        return false;
+    }
+    return true;
+}
+
+
+// MAIN FORM SUBMIT
+function submitForm(){
+
+    let pass = document.getElementById("password").value;
+    if(!validatePassword(pass)){
+        alert("Weak Password! Password must be at least 8 characters with at least one letter, one digit, and one special character.");
+        return;
+    }
+
+    if(!validateDOB()){
+        alert("Age must be 18 to 60.");
+        return;
+    }
+
+    if(!validateHobbies()){
+        alert("Please select at least one hobby or enter other hobby.");
+        return;
+    }
+
+    // Collect hobbies
+    let hobbies = [];
+    document.querySelectorAll('input[name="hobby"]:checked').forEach(function(checkbox){
+        hobbies.push(checkbox.value);
+    });
+    
+    let otherHobby = document.getElementById("otherHobby").value.trim();
+    if(otherHobby !== ""){
+        hobbies.push(otherHobby);
+    }
+
+    // Collect data
+    let user = {
+        name: document.getElementById("fullName").value,
+        mobile: document.getElementById("mobile").value,
+        email: document.getElementById("email").value,
+        password: pass,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        hobbies: hobbies.join(", "),
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        dob: document.getElementById("dob").value
+    };
+
+    // Store in LocalStorage
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    users.push(user);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    // SIMULATED AJAX (async effect)
+    setTimeout(() => {
+        window.location.href = "list.html";
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>

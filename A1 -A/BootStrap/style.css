@@ -1,0 +1,23 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #020617, #0f172a);
+}
+
+.metrics {
+  background: #020617;
+}
+
+.dark-section {
+  background: #020617;
+}
+
+.skill-card {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 10px;
+}
